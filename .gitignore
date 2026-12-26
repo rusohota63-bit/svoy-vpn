@@ -1,0 +1,12 @@
+.DS_Store
+._*
+__pycache__/
+*.pyc
+
+# Секреты и полученные ссылки VPN - в репозиторий не попадают
+.env
+.env.*
+*.key
+*.pem
+server.env
+links/
