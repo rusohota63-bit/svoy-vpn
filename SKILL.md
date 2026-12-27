@@ -2,7 +2,7 @@
 name: svoy-vpn
 description: >
   Устанавливает и проверяет личный VPN Xray VLESS + XTLS-Vision + Reality на Ubuntu VPS,
-  выдаёт файлы ссылок и QR для Happ. Для Claude Code и Codex на Mac и Windows 10/11.
+  выдаёт файлы ссылок и QR для Happ. Для DeepSeek Harness, Claude Code и Codex на Mac и Windows 10/11.
   Используй для просьб: «свой VPN», «поставь VPN», «сделай VPN на сервере», «VPN для Claude»,
   «добавь устройство в VPN», «проверь мой VPN», «VPN не подключается».
 ---
@@ -56,6 +56,7 @@ QR и проверка Xray выполняются **на сервере** од�
 
 **0. Скилл и адрес.** Если человек дал распакованную папку `svoy-vpn`, скопируй её целиком
 в `~/.claude/skills/svoy-vpn` для Claude Code или `~/.codex/skills/svoy-vpn` для Codex.
+Для DeepSeek Harness - в `~/.agents/skills/svoy-vpn` или `~/.dsh/skills/svoy-vpn`.
 На Windows `~` - `$HOME`, обычно `%USERPROFILE%`. Уже установленную папку повторно не копируй.
 Новый скилл становится доступен в новом чате. `S` ниже - абсолютный путь к этой папке,
 `IP` - подтверждённый IPv4 сервера, `KEY` - путь к приватному SSH-ключу (его содержимое не читаем).

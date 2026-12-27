@@ -1,6 +1,6 @@
 # Свой VPN
 
-Личный VPN на вашем собственном сервере: постоянный адрес, отдельная ссылка на каждое устройство и приложение Happ. Установку ведёт нейросеть Claude Code или Codex по приложенному скиллу. Если действовать руками, все те же шаги есть в разделе «Если делать без нейросети».
+Личный VPN на вашем собственном сервере: постоянный адрес, отдельная ссылка на каждое устройство и приложение Happ. Установку ведёт нейросеть-помощник: DeepSeek Harness, Claude Code или Codex - по приложенному скиллу. Если действовать руками, все те же шаги есть в разделе «Если делать без нейросети».
 
 ## Что получится
 
@@ -17,7 +17,7 @@
 | --- | --- |
 | VPS | Отдельный сервер только под VPN. Ubuntu 24.04 (допустима 22.04), IPv4. Например, минимальный Hostinger KVM 1. |
 | Страна | Та, чей адрес вам нужен. Для Claude подойдут Германия, Нидерланды, Финляндия или США. |
-| Claude Code или Codex | Не обязательны, но с ними установка сводится к переписке. |
+| Нейросеть-помощник | DeepSeek Harness, Claude Code или Codex. Не обязателен, но с ним установка сводится к переписке. |
 | Happ | Приложение на телефон, Mac или Windows. Ставится из магазина приложений или с официального сайта Happ. |
 | Компьютер | Mac или Windows 10/11 с терминалом. |
 
@@ -74,21 +74,22 @@ ssh -i ~/.ssh/svoy_vpn -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new
 
 Скилл - это папка с инструкцией для нейросети. Скачайте репозиторий (зелёная кнопка **Code** → **Download ZIP**) и распакуйте архив.
 
+- DeepSeek Harness: скопируйте папку целиком в `~/.agents/skills/svoy-vpn` или в `~/.dsh/skills/svoy-vpn`.
 - Claude Code: скопируйте папку целиком в `~/.claude/skills/svoy-vpn`.
 - Codex: скопируйте папку целиком в `~/.codex/skills/svoy-vpn`.
 
-Внутри должны оказаться папка `scripts` и файл `SKILL.md`. Например, для Claude Code:
+Внутри должны оказаться папка `scripts` и файл `SKILL.md`. Например, для DeepSeek Harness:
 
 ```sh
-mkdir -p ~/.claude/skills
-cp -R ~/Downloads/svoy-vpn-main ~/.claude/skills/svoy-vpn
+mkdir -p ~/.agents/skills
+cp -R ~/Downloads/svoy-vpn-main ~/.agents/skills/svoy-vpn
 ```
 
-Если архив распаковался в папку с другим именем, назовите её `svoy-vpn`. Можно и не копировать: откройте Claude Code или Codex в папке со скачанным репозиторием и напишите «Прочитай SKILL.md и установи этот скилл в Claude Code».
+Если архив распаковался в папку с другим именем, назовите её `svoy-vpn`. Можно и не копировать: откройте DeepSeek Harness, Claude Code или Codex в папке со скачанным репозиторием и напишите «Прочитай SKILL.md и установи этот скилл».
 
 ## Шаг 4. Попросите нейросеть установить VPN
 
-Откройте **новый** чат Claude Code или Codex и напишите:
+Откройте **новый** чат DeepSeek Harness, Claude Code или Codex и напишите:
 
 > Сделай свой VPN на сервере IP. Устройства: phone,laptop.
 
@@ -195,7 +196,7 @@ bash "$HOME/.claude/skills/svoy-vpn/scripts/mac-killswitch.sh" check
 bash "$HOME/.claude/skills/svoy-vpn/scripts/mac-killswitch.sh" rules --server IP
 ```
 
-Если скилл ставили для Codex, путь будет `~/.codex/skills/svoy-vpn/scripts/mac-killswitch.sh`. Вместо `IP` подставьте адрес сервера. Для `test`, `check` и `status` нужен Python 3 (`/usr/bin/python3`). Если его нет и Mac предлагает установить инструменты разработчика, ставить их ради этого не обязательно: пропустите `test` и `check`, а защиту проверьте вживую после установки. Установка и включение рубильника работают без Python.
+Если скилл лежит в другом месте, подставьте свой путь. Для DeepSeek Harness это `~/.agents/skills/svoy-vpn/scripts/mac-killswitch.sh` (или `~/.dsh/skills/svoy-vpn/scripts/mac-killswitch.sh`), для Codex - `~/.codex/skills/svoy-vpn/scripts/mac-killswitch.sh`. Вместо `IP` подставьте адрес сервера. Для `test`, `check` и `status` нужен Python 3 (`/usr/bin/python3`). Если его нет и Mac предлагает установить инструменты разработчика, ставить их ради этого не обязательно: пропустите `test` и `check`, а защиту проверьте вживую после установки. Установка и включение рубильника работают без Python.
 
 Потом **вы сами** выполняете в «Терминале» одну строку. Буквы пароля Mac при вводе не показываются:
 
@@ -301,7 +302,7 @@ chmod 600 ~/svoy-vpn/*.txt ~/svoy-vpn/*.png
 | Файл | Для чего |
 | --- | --- |
 | `README.md` | Эта инструкция. |
-| `SKILL.md` | Скилл для Claude Code и Codex: установка, проверка, добавление устройств, рубильник. |
+| `SKILL.md` | Скилл для DeepSeek Harness, Claude Code и Codex: установка, проверка, добавление устройств, рубильник. |
 | `scripts/server-setup.sh` | Установка и проверка VPN на сервере. Запускается на сервере от root. |
 | `scripts/mac-killswitch.sh` | Рубильник для Mac. |
 | `scripts/killswitch-targets.conf` | Список адресов Claude и Anthropic для рубильника. |
